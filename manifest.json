@@ -1,0 +1,25 @@
+{
+  "name": "EMAÚS | Caminando en la fe",
+  "short_name": "EMAÚS",
+  "lang": "es",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8efdf",
+  "theme_color": "#54270f",
+  "icons": [
+    {
+      "src": "EMAUS_icono_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "EMAUS_icono_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
