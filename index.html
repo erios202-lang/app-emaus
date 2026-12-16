@@ -201,8 +201,13 @@ async function evangelioEmaus(m){
  area.append(rosEl('h3',new Intl.DateTimeFormat('es-PA',{dateStyle:'full',timeZone:'America/Panama'}).format(new Date())),rosEl('p','Escucha la Palabra de Dios y llévala a tu vida.','pr-text'));
  const base='https://feed.evangelizo.org/v2/reader.php?date='+d+'&lang=SP';
  function enlace(t,u){const a=rosEl('a',t,'action');a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.style.display='block';a.style.textAlign='center';a.style.margin='12px 0';area.append(a)}
- enlace('Leer todas las lecturas del día',base+'&type=all');enlace('Leer el Santo Evangelio',base+'&type=reading&content=GSP');
- area.append(rosEl('p','Fuente externa: Evangelizo · El Libro del Pueblo de Dios. Las celebraciones particulares de Panamá están pendientes de validación.','ros-note'));
+ const tabs=rosEl('div');tabs.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:12px 0';area.append(tabs);
+ const frame=document.createElement('iframe');frame.title='Lecturas diarias de Evangelizo';frame.style.cssText='width:100%;height:65vh;min-height:360px;border:1px solid #dfc9a6;border-radius:12px;background:#fffaf0';frame.setAttribute('sandbox','allow-popups allow-popups-to-escape-sandbox');
+ const all=base+'&type=all',gospel=base+'&type=reading&content=GSP';
+ function selectReading(url){frame.src=url;}
+ tabs.append(rosBtn('Todas las lecturas',()=>selectReading(all)),rosBtn('Santo Evangelio',()=>selectReading(gospel)));area.append(frame);selectReading(all);
+ enlace('Abrir lecturas en Evangelizo si no se muestran',all);
+ area.append(rosEl('p','Fuente integrada: Evangelizo · El Libro del Pueblo de Dios. Las celebraciones particulares de Panamá están pendientes de validación.','ros-note'));
  area.append(rosEl('h3','Oración antes de leer'),rosEl('p','Señor Jesús, abre mi corazón a tu Palabra. Ayúdame a comprenderla y a vivirla con amor. Amén.','pr-text'));
  area.append(rosEl('h3','Lleva la Palabra a tu vida'),rosEl('p','¿Qué me dice Dios hoy? ¿Qué debo cambiar? ¿Qué gesto concreto de amor puedo realizar?','pr-text'));
  area.append(rosBtn('Actualizar lecturas',render));
