@@ -196,21 +196,21 @@ async function evangelioEmaus(m){
  const p=panel(m.name);p.classList.add('ros');p.prepend(rosBtn('← Inicio',()=>show(0),'back'));
  const img=rosEl('img');img.src=m.img;img.alt='Evangelio del día';p.append(img);
  const area=rosEl('div');p.append(area);window.scrollTo(0,0);
- function fecha(){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Panama',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).filter(x=>['year','month','day'].includes(x.type)).reduce((a,x)=>(a[x.type]=x.value,a),{});}
- function render(){if(!p.isConnected)return;const f=fecha(),d=f.year+f.month+f.day;area.replaceChildren();
- area.append(rosEl('h3',new Intl.DateTimeFormat('es-PA',{dateStyle:'full',timeZone:'America/Panama'}).format(new Date())),rosEl('p','Escucha la Palabra de Dios y llévala a tu vida.','pr-text'));
- const base='https://feed.evangelizo.org/v2/reader.php?date='+d+'&lang=SP';
- function enlace(t,u){const a=rosEl('a',t,'action');a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.style.display='block';a.style.textAlign='center';a.style.margin='12px 0';area.append(a)}
- const tabs=rosEl('div');tabs.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:12px 0';area.append(tabs);
- const frame=document.createElement('iframe');frame.title='Lecturas diarias de Evangelizo';frame.style.cssText='width:100%;height:65vh;min-height:360px;border:1px solid #dfc9a6;border-radius:12px;background:#fffaf0';frame.setAttribute('sandbox','allow-popups allow-popups-to-escape-sandbox');
- const all=base+'&type=all',gospel=base+'&type=reading&content=GSP';
- function selectReading(url){frame.src=url;}
- tabs.append(rosBtn('Todas las lecturas',()=>selectReading(all)),rosBtn('Santo Evangelio',()=>selectReading(gospel)));area.append(frame);selectReading(all);
- enlace('Abrir lecturas en Evangelizo si no se muestran',all);
- area.append(rosEl('p','Fuente integrada: Evangelizo · El Libro del Pueblo de Dios. Las celebraciones particulares de Panamá están pendientes de validación.','ros-note'));
- area.append(rosEl('h3','Oración antes de leer'),rosEl('p','Señor Jesús, abre mi corazón a tu Palabra. Ayúdame a comprenderla y a vivirla con amor. Amén.','pr-text'));
- area.append(rosEl('h3','Lleva la Palabra a tu vida'),rosEl('p','¿Qué me dice Dios hoy? ¿Qué debo cambiar? ¿Qué gesto concreto de amor puedo realizar?','pr-text'));
- area.append(rosBtn('Actualizar lecturas',render));
+ async function render(){
+ area.replaceChildren(rosEl('p','Cargando la Palabra de Dios…'));
+ try{
+ const r=await fetch(ROS_API.replace('accion=rosario','accion=evangelio'),{credentials:'omit',cache:'no-store'}),d=await r.json();
+ if(!r.ok||!d.ok||typeof d.lecturas!=='string'||!d.lecturas.trim())throw Error('Lecturas no disponibles');
+ if(!p.isConnected)return;
+ const f=new Intl.DateTimeFormat('es-PA',{dateStyle:'full',timeZone:'America/Panama'}).format(new Date());
+ area.replaceChildren(rosEl('h3',f),rosEl('p','Escucha la Palabra de Dios y llévala a tu vida.','pr-text'));
+ const body=rosEl('div');body.style.cssText='background:#fffaf0;border:1px solid #dfc9a6;border-radius:14px;padding:16px;overflow-wrap:anywhere';
+ const lines=d.lecturas.replace(/\r/g,'').split('\n');
+ let block=[];function flush(){if(!block.length)return;const t=rosEl('p',block.join('\n').trim(),'pr-text');t.style.cssText='white-space:pre-wrap;line-height:1.75;text-align:justify';body.append(t);block=[];}
+ for(const line of lines){const t=line.trim();if(/^(?:primera lectura|segunda lectura|salmo(?: responsorial)?|evangelio según|santo evangelio|libro de|carta (?:de|a)|lectura del|lectura de la|miércoles de la|domingo de|lunes de la|martes de la|jueves de la|viernes de la|sábado de la)/i.test(t)&&t.length<180){flush();const h=rosEl('h3',t);h.style.cssText='color:#795022;border-bottom:1px solid #dfc9a6;padding-bottom:8px;margin-top:20px';body.append(h);}else if(!t){flush();}else block.push(line);}flush();area.append(body);
+ area.append(rosEl('p','Fuente: Evangelizo · El Libro del Pueblo de Dios. Calendario particular de Panamá pendiente de validación.','ros-note'));
+ area.append(rosEl('h3','Oración'),rosEl('p','Señor Jesús, abre mi corazón a tu Palabra. Ayúdame a comprenderla y a vivirla con amor. Amén.','pr-text'),rosEl('h3','Para meditar'),rosEl('p','¿Qué me dice Dios hoy? ¿Qué gesto concreto de amor puedo realizar?','pr-text'),rosBtn('Actualizar lecturas',render));
+ }catch(e){if(!p.isConnected)return;area.replaceChildren(rosEl('p','No se pudieron cargar las lecturas. Comprueba tu conexión e inténtalo nuevamente.'),rosBtn('Reintentar',render));}
  }
  render();
 }
