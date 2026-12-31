@@ -5,6 +5,110 @@
       "reflexion": "Al terminar este año, san Juan nos recuerda que Jesús es la Palabra eterna de Dios, la luz que ilumina nuestra vida y que ninguna oscuridad puede vencer. En Navidad celebramos que el Hijo de Dios se hizo hombre y vino a habitar entre nosotros. Dios no permanece distante de nuestras alegrías, heridas o dificultades: en Cristo se acerca a nuestra humanidad y nos ofrece la gracia de vivir como hijos suyos.\n\nTal vez este año no haya sido como esperábamos. Hemos experimentado alegrías, pérdidas, errores y momentos de incertidumbre. Sin embargo, la luz de Cristo sigue brillando. Hoy no estamos llamados a cerrar el año contando solamente lo que nos faltó, sino reconociendo la presencia de Dios en lo que hemos vivido. Entreguémosle nuestras heridas, agradezcamos sus bendiciones y recibamos el nuevo año con la confianza de que Él camina a nuestro lado.",
       "ensenanza": "Antes de terminar el día, dedica unos minutos a agradecer a Dios por tres bendiciones de este año, pedir perdón por aquello en lo que has fallado y poner en sus manos tus preocupaciones. Comienza el 2027 con el propósito de llevar la luz de Cristo a tu familia y a quienes más necesitan de tu amor y servicio.",
       "oracion": "Señor Jesús, Palabra eterna del Padre y luz del mundo, gracias por acompañarme durante este año. Perdona mis faltas, sana mis heridas y enséñame a reconocer tu presencia en cada momento de mi vida. Que el nuevo año me encuentre más cerca de Ti, dispuesto a amar, perdonar y servir. Amén."
+    },
+    "2027-01-01": {
+      "celebracion": "Santa María, Madre de Dios",
+      "tiempo": "Solemnidad",
+      "color": "blanco",
+      "jornada": "Jornada Mundial de Oración por la Paz",
+      "verificadoPanama": false,
+      "referenciaCalendario": "Pan de la Palabra, edición 42, 1 de enero de 2027, pp. 14-18 (fotografías aportadas).",
+      "fuente": "Pan de la Palabra · San Pablo · Edición 42 · enero-marzo de 2027, pp. 14-18",
+      "introduccion": "Santa María, Madre de Dios. Es la primera fiesta mariana que apareció en la Iglesia de Occidente. Comenzó a celebrarse en Roma hacia el siglo VI. Con esta fiesta inauguramos el nuevo año, destacando la maternidad divina de María, primer dogma mariano, muy amado por el pueblo cristiano: María es verdadera Madre de Cristo, el verdadero Hijo de Dios, engendrado por la misma sustancia de Dios Padre, que existe desde toda la eternidad, y que en el tiempo Él se hizo carne y nació de María. En ella contemplamos a la mujer que acogió con fe el designio de Dios.",
+      "primera": {
+        "titulo": "Invocarán mi nombre y yo los bendeciré.",
+        "cita": "Del libro de los Números 6, 22-27",
+        "texto": "En aquel tiempo, el Señor habló a Moisés y le dijo: “Di a Aarón y a sus hijos: ‘De esta manera bendecirán a los israelitas: El Señor te bendiga y te proteja, haga resplandecer su rostro sobre ti y te conceda su favor. Que el Señor te mire con benevolencia y te conceda la paz.’\n\nAsí invocarán mi nombre sobre los israelitas y yo los bendeciré”.\n\nPalabra de Dios."
+      },
+      "salmo": {
+        "cita": "Del salmo 66",
+        "respuesta": "Ten piedad de nosotros, Señor, y bendícenos.",
+        "texto": "Ten piedad de nosotros y bendícenos; / vuelve, Señor, tus ojos a nosotros. / Que conozca la tierra tu bondad / y los pueblos tu obra salvadora. R/.\n\nLas naciones con júbilo te canten, / porque juzgas al mundo con justicia; / con equidad tú juzgas a los pueblos / y riges en la tierra a las naciones. R/.\n\nQue te alaben, Señor, todos los pueblos, / que los pueblos te aclamen todos juntos. / Que nos bendiga Dios / y que le rinda honor el mundo entero. R/."
+      },
+      "segunda": {
+        "titulo": "Dios envió a su Hijo, nacido de una mujer.",
+        "cita": "De la Carta del apóstol san Pablo a los Gálatas 4, 4-7",
+        "texto": "Hermanos: Al llegar la plenitud de los tiempos, envió Dios a su Hijo, nacido de una mujer, nacido bajo la ley, para rescatar a los que estábamos bajo la ley, a fin de hacernos hijos suyos.\n\nPuesto que ya son ustedes hijos, Dios envió a sus corazones el Espíritu de su Hijo, que clama “¡Abbá!”, es decir, ¡Padre! Así que ya no eres siervo, sino hijo; y siendo hijo, eres también heredero por voluntad de Dios.\n\nPalabra de Dios."
+      },
+      "aclamacion": {
+        "cita": "Hb 1, 1-2",
+        "respuesta": "Aleluya, aleluya.",
+        "texto": "En distintas ocasiones y de muchas maneras habló Dios en el pasado a nuestros padres, por boca de los profetas. Ahora, en estos tiempos, nos ha hablado por medio de su Hijo. R/."
+      },
+      "evangelio": {
+        "titulo": "Encontraron a María, a José y al Niño. Al cumplirse los ocho días, le pusieron por nombre Jesús.",
+        "cita": "Del santo Evangelio según san Lucas 2, 16-21",
+        "texto": "En aquel tiempo, los pastores fueron a toda prisa hacia Belén y encontraron a María, a José y al Niño, recostado en el pesebre. Después de verlo, contaron lo que se les había dicho de aquel Niño y cuantos los oían, quedaban maravillados. María, por su parte, guardaba todas estas cosas y las meditaba en su corazón.\n\nLos pastores se volvieron a sus campos, alabando y glorificando a Dios por todo cuanto habían visto y oído, según lo que se les había anunciado.\n\nCumplidos los ocho días, circuncidaron al Niño y le pusieron el nombre de Jesús, aquel mismo que había dicho el ángel, antes de que el Niño fuera concebido.\n\nPalabra del Señor."
+      },
+      "lectioDivina": {
+        "subtitulo": "Ver, meditar, contemplar",
+        "pasos": [
+          {
+            "titulo": "Oración al Espíritu Santo",
+            "texto": "Espíritu Santo, bendice con tu gracia este año que estamos iniciando. Concédenos la fuerza para ser fieles en el amor y perseverar en la fe, como lo hizo María. Alimenta con la Palabra nuestro peregrinar hacia el cielo. Amén."
+          },
+          {
+            "titulo": "Busquen leyendo",
+            "cita": "Lectio",
+            "texto": "(Leer los textos bíblicos)."
+          },
+          {
+            "titulo": "Hallen meditando",
+            "cita": "Meditatio",
+            "texto": "El texto del libro de los Números contiene la llamada “bendición sacerdotal”, una de las fórmulas más antiguas y bellas de la Sagrada Escritura. Dios ordena a Aarón y a sus hijos bendecir al pueblo no con palabras humanas, sino transmitiendo la misma gracia divina. La bendición tiene tres movimientos progresivos. En primer lugar, afirma: “El Señor te bendiga y te proteja” (v. 24). La bendición bíblica no es un simple deseo: significa comunicar vida, fecundidad y cuidado. Aquí Dios aparece como protector de Israel en su camino por el desierto, recordando que la existencia del pueblo depende de su fidelidad. En segundo lugar, dice: “Ilumine su rostro sobre ti y te conceda su favor” (v. 25). En la mentalidad hebrea, el rostro expresa la presencia. Cuando Dios ilumina su rostro, concede cercanía, misericordia y alianza. No es un Dios distante, sino Aquel que mira con amor y restaura al pecador. Por último, afirma: “El Señor te muestre su rostro y te conceda la paz” (v. 26). La palabra hebrea paz (shalom) no significa solo ausencia de guerra, sino plenitud, armonía y bienestar integral. Es la vida reconciliada con Dios, con los demás y con uno mismo. Al final del texto se revela la fuerza del rito: “Así invocarán mi nombre sobre los israelitas, y yo los bendeciré” (v. 27). El sacerdote no actúa por poder propio; es Dios quien realmente bendice. También hoy la Iglesia vive de esta certeza: toda bendición auténtica nace de la presencia misericordiosa de Dios y conduce a la paz verdadera.\n\nEl Evangelio de Lucas presenta el umbral de la historia de la salvación, donde lo cotidiano se entrelaza con lo divino a través de la sencillez de los pobres. Esta escena marca el culmen de la manifestación a los pastores y la incorporación formal del Niño al pueblo de la alianza mediante la circuncisión. El texto comienza con la llegada de los “pastores” (poimenes), quienes, respondiendo al anuncio del ángel, se dirigen “presurosos” (speudein) hacia Belén. Su actitud no es solo de curiosidad, sino una expresión de fe sencilla y espontánea ante el mensaje recibido. Al encontrar a María, a José y al Niño acostado en el “pesebre” (phatne), los pastores se convierten en los primeros evangelizadores, pues comienzan a contar lo que se les había dicho acerca de Él (v. 17). Es significativo que la señal divina no sea un despliegue de poder, sino un niño en un lugar destinado a los animales, lo cual simboliza la humildad y la pobreza de las circunstancias externas del nacimiento del Salvador.\n\nLa reacción de los oyentes es de “admiración” o “asombro” (thaumazein). Sin embargo, Lucas establece un profundo contraste con la actitud de la madre. Mientras los pastores y el pueblo se maravillan exteriormente, “María, por su parte, conservaba todas estas cosas, meditándolas en su corazón” (v. 19). Los términos griegos son aquí reveladores: “conservar” (syneterei) y “meditar” (symballousa) sugieren un esfuerzo continuo por comprender el significado profundo de los acontecimientos que está viviendo. María se presenta así como el modelo del verdadero discípulo: aquel que no solo escucha la Palabra de Dios, sino que la guarda y la pone en práctica (poiousin). Su silencio expresa un proceso de maduración de la fe que la llevará a permanecer incluso al pie de la cruz y en la comunidad naciente de Pentecostés (Hch 1, 14).\n\nEl retorno de los pastores, glorificando y alabando a Dios, cierra el círculo de la manifestación. Ellos han visto y oído tal como se les había anunciado, confirmando así la fidelidad de Dios a sus promesas."
+          },
+          {
+            "titulo": "Llamen orando",
+            "cita": "Oratio",
+            "texto": "La escena del evangelio nos invita a una doble respuesta ante el misterio de la Encarnación. Por un lado, la urgencia y el gozo de los pastores nos impulsan a buscar al Señor en cada circunstancia y a dar testimonio de lo visto y oído. Por otro, la contemplación de María nos enseña a no quedarnos en la superficie de los signos, sino a profundizar en el corazón para descubrir el plan de Dios en la historia cotidiana. La circuncisión de Jesús nos recuerda que Dios se toma en serio la historia y la condición humana, insertándose en una tradición concreta para redimir a toda la humanidad desde dentro. Lc 2, 16-21 nos presenta el amanecer de la nueva era mesiánica. Es un llamado a reconocer al Señor en la fragilidad de un niño envuelto en pañales y a permitir que su nombre (Iesous) transforme nuestra existencia, llevándonos, como a los pastores, a alabar a Dios por su inmensa misericordia manifestada en medio de su pueblo."
+          },
+          {
+            "titulo": "Les abrirán contemplando",
+            "cita": "Contemplatio",
+            "texto": "Padre eterno, que la Madre de tu Hijo nos acompañe durante este año que consagramos a su cuidado y que, al contemplar en ella la firmeza de su amor, también nosotros aprendamos a ofrecer lo mejor de nuestra vida."
+          }
+        ]
+      },
+      "oracionesMisa": [
+        {
+          "titulo": "Antífona de entrada",
+          "texto": "Te aclamamos, santa Madre de Dios, porque has dado a luz al Rey, que gobierna el cielo y la tierra por los siglos de los siglos.\n\nSe dice Gloria (p. 160)."
+        },
+        {
+          "titulo": "Oración colecta",
+          "texto": "Señor Dios, que por la fecunda virginidad de María diste al género humano el don de la salvación eterna, concédenos sentir la intercesión de aquella por quien recibimos al autor de la vida, Jesucristo, tu Hijo, Señor nuestro. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios por los siglos de los siglos."
+        },
+        {
+          "titulo": "Credo",
+          "texto": "Se dice Credo (p. 160)."
+        },
+        {
+          "titulo": "Oración universal",
+          "texto": "Presidente: En este día en que celebramos a María, Madre de Dios, elevemos al Padre nuestras súplicas con confianza y digamos:\n\nAsamblea: Escúchanos, Padre, por intercesión de María.\n\n1. Por el papa León, los obispos y los sacerdotes, para que, sostenidos por la intercesión de la Virgen María, vivan con alegría su vocación y sean testigos del amor de Dios. Oremos.\n\n2. Por las familias, para que, bajo la protección de María, Madre de Dios, crezcan en el amor, el diálogo y la confianza en el Señor. Oremos.\n\n3. Por quienes trabajan por la paz, para que, con espíritu de diálogo y reconciliación, ayuden a construir un mundo donde todos puedan vivir con dignidad. Oremos.\n\n4. Por todos nosotros, para que, como los pastores de Belén, sepamos reconocer a Jesús, acogerlo con fe y anunciar con alegría su nacimiento. Oremos.\n\nIntenciones particulares.\n\nPresidente: Padre bueno, recibe las súplicas de tu pueblo y, por intercesión de María, Madre de tu Hijo, ayúdanos a vivir este nuevo año en tu presencia. Por Jesucristo, nuestro Señor. Amén."
+        },
+        {
+          "titulo": "Oración sobre las ofrendas",
+          "texto": "Señor Dios, que das origen y plenitud a todo bien, concédenos que, al celebrar, llenos de gozo, la solemnidad de la Santa Madre de Dios, así como nos gloriamos de las primicias de su gracia, podamos gozar también de su plenitud. Por Jesucristo, nuestro Señor.\n\nPrefacio de Santa María Virgen I, p. 166."
+        },
+        {
+          "titulo": "Antífona de comunión",
+          "cita": "Hb 13, 8",
+          "texto": "Jesucristo es el mismo ayer, hoy y por todos los siglos."
+        },
+        {
+          "titulo": "Oración después de la comunión",
+          "texto": "Señor, que estos sacramentos celestiales que hemos recibido con alegría sean fuente de vida eterna para nosotros, que nos gloriamos de proclamar a la siempre Virgen María como Madre de tu Hijo y Madre de la Iglesia. Por Jesucristo, nuestro Señor."
+        },
+        {
+          "titulo": "Bendición solemne",
+          "texto": "Que Dios, fuente y origen de toda bendición, les conceda su gracia, los bendiga copiosamente y los guarde, sanos y salvos, durante todo este año. R/. Amén.\n\nQue los conserve íntegros en la fe, inconmovibles en la esperanza y perseverantes hasta el fin, con santa paciencia, en la caridad. R/. Amén.\n\nQue disponga en su paz sus días y ocupaciones, escuche siempre sus oraciones y los lleve felizmente a la vida eterna. R/. Amén.\n\nY la bendición de Dios todopoderoso, Padre, Hijo ✠, y Espíritu Santo, descienda sobre ustedes y permanezca para siempre. R/. Amén."
+        }
+      ],
+      "lecturaComplementaria": {
+        "titulo": "Armas e Inteligencia Artificial",
+        "texto": "El juicio moral no se puede reducir a un cálculo: implica conciencia, responsabilidad personal y reconocimiento del otro como persona. No existe algoritmo que pueda hacer moralmente aceptable una guerra. La IA no libera al conflicto de su intrínseca inhumanidad: solo puede hacerlo más rápido e impersonal, bajando el umbral del recurso a la violencia y transformando la defensa en previsión operativa, con las víctimas reducidas a datos. (…) Por tanto, es de máxima importancia infundir valores y un juicio ético prudente en la programación de los sistemas artificiales que construimos; estos pueden contribuir a un ecosistema moral en el que los seres humanos estén mejor preparados para escuchar su propia conciencia y en el que los modelos de IA establezcan límites adecuados.",
+        "cita": "León XIV. Magnifica humanitas, 197-198."
+      }
     }
   }
 }
