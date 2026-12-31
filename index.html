@@ -94,6 +94,70 @@ const EMAUS_TEXT_SIZES={normal:'Normal',large:'Grande',extra:'Muy grande'};
 let emausTextSize='normal';
 try{const storedSize=localStorage.getItem(EMAUS_TEXT_SIZE_KEY);if(Object.hasOwn(EMAUS_TEXT_SIZES,storedSize))emausTextSize=storedSize}catch(e){}
 document.body.dataset.emausTextSize=emausTextSize;
+
+let emausPushSetupPromise=null;
+let emausPushSDK=null;
+let emausPushRefresh=null;
+function emausLoadPush(){
+ if(emausPushSDK)return Promise.resolve(emausPushSDK);
+ if(emausPushSetupPromise)return emausPushSetupPromise;
+ emausPushSetupPromise=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');script.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';script.async=true;
+  const timeout=setTimeout(()=>reject(new Error('Tiempo de conexión agotado')),18000);
+  const fail=err=>{clearTimeout(timeout);reject(err)};
+  window.OneSignalDeferred=window.OneSignalDeferred||[];
+  window.OneSignalDeferred.push(async function(OneSignal){
+   try{
+    await OneSignal.init({appId:'a13bdc5c-d7d3-4a55-83f1-2cb4e27068a2'});
+    emausPushSDK=OneSignal;
+    OneSignal.User.PushSubscription.addEventListener('change',()=>{if(emausPushRefresh)emausPushRefresh()});
+    OneSignal.Notifications.addEventListener('permissionChange',()=>{if(emausPushRefresh)emausPushRefresh()});
+    clearTimeout(timeout);resolve(OneSignal);
+   }catch(err){fail(err)}
+  });
+  script.onerror=()=>fail(new Error('No se pudo cargar el servicio de notificaciones'));
+  document.head.append(script);
+ });
+ return emausPushSetupPromise;
+}
+function emausPushSettings(p){
+ const card=rosEl('section','','settings-card');
+ const description=rosEl('p','Recibe la Liturgia de la Palabra cada mañana a las 6:00 a. m. (hora de Panamá), incluso con Emaús cerrado.','settings-description');
+ const details=rosEl('p','Servicio de notificaciones: OneSignal. Solo se recibirá el aviso si autorizas las notificaciones en este dispositivo.','settings-description');
+ const button=rosBtn('Configurar notificaciones',()=>prepare(),'action');button.type='button';
+ const status=rosEl('p','Notificaciones opcionales.','settings-status');status.setAttribute('role','status');
+ card.append(rosEl('h3','Notificaciones'),description,details,button,status);p.append(card);
+ let busy=false;
+ function render(){
+  if(!card.isConnected||!emausPushSDK)return;
+  const sdk=emausPushSDK;
+  if(!sdk.Notifications.isPushSupported()){button.disabled=true;status.textContent='Este navegador no admite alertas. En iPhone, instala Emaús en la pantalla de inicio y ábrela desde su icono.';return}
+  const active=sdk.User.PushSubscription.optedIn===true&&Boolean(sdk.User.PushSubscription.id)&&sdk.Notifications.permission===true;
+  const denied=typeof Notification!=='undefined'&&Notification.permission==='denied';
+  button.disabled=busy||denied;button.textContent=active?'Desactivar notificaciones':'Activar notificaciones';
+  status.textContent=denied?'Las notificaciones están bloqueadas. Habilítalas desde los ajustes del dispositivo o navegador.':active?'Notificaciones activadas en este dispositivo.':busy?'Actualizando preferencias…':'Notificaciones desactivadas. Pulsa Activar para autorizar las alertas.';
+  button.onclick=async()=>{
+   if(busy)return;
+   busy=true;button.disabled=true;status.textContent='Actualizando preferencias…';
+   try{
+    if(active)await sdk.User.PushSubscription.optOut();
+    else if(!sdk.Notifications.permission){await sdk.Notifications.requestPermission();if(sdk.Notifications.permission&&!sdk.User.PushSubscription.optedIn)await sdk.User.PushSubscription.optIn();}
+    else await sdk.User.PushSubscription.optIn();
+    busy=false;render();
+   }catch(e){busy=false;render();status.textContent='No se pudo actualizar. Inténtalo de nuevo.'}
+  };
+ }
+ async function prepare(){
+  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(ios&&!navigator.standalone&&!window.matchMedia('(display-mode: standalone)').matches){status.textContent='Abre Emaús desde su icono en la pantalla de inicio de tu iPhone para activar las alertas.';return}
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){status.textContent='Este navegador no admite notificaciones web.';return}
+  button.disabled=true;status.textContent='Conectando con el servicio…';
+  try{await emausLoadPush();emausPushRefresh=render;render()}
+  catch(e){button.disabled=true;status.textContent='No se pudo conectar con el servicio. Cierra y vuelve a abrir Emaús para reintentar.'}
+ }
+ if(emausPushSDK){emausPushRefresh=render;render();}
+}
+
 function settingsEmaus(){
  const p=panel('Ajustes');p.classList.add('settings-panel');
  const card=document.createElement('section');card.className='settings-card';
@@ -106,6 +170,7 @@ function settingsEmaus(){
  function refresh(saved){buttons.forEach(([key,b])=>b.setAttribute('aria-pressed',String(key===emausTextSize)));status.textContent='Tamaño actual: '+EMAUS_TEXT_SIZES[emausTextSize]+(saved===true?' · Guardado':saved===false?' · Aplicado; no se pudo guardar en este dispositivo.':'');}
  Object.entries(EMAUS_TEXT_SIZES).forEach(([key,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{emausTextSize=key;document.body.dataset.emausTextSize=key;let saved=true;try{localStorage.setItem(EMAUS_TEXT_SIZE_KEY,key)}catch(e){saved=false}refresh(saved)};buttons.push([key,b]);choices.append(b)});
  refresh();const sample=document.createElement('h3');sample.textContent='Vista previa';sample.style.marginTop='20px';card.append(heading,description,choices,sample,preview,status);p.append(card);
+ emausPushSettings(p);
 }
 function show(i){document.getElementById('hero').hidden=i!==0;document.querySelectorAll('.nav button').forEach((b,j)=>b.classList.toggle('active',i===j));content.innerHTML='';if(i===0)content.append(grid(modules));if(i===1){let p=panel('Favoritos');p.append(grid(modules.filter(m=>fav.includes(m.name))));if(!fav.length)p.append('Todavía no tienes favoritos.')}if(i===2){let p=panel('Buscar');let input=document.createElement('input');input.placeholder='Buscar un módulo';let results=document.createElement('div');p.append(input,results);function update(){results.replaceChildren(grid(modules.filter(m=>(m.name+' '+m.desc).toLowerCase().includes(input.value.toLowerCase()))))}input.oninput=update;update()}if(i===3){let p=panel('Compartir');let a=document.createElement('a');a.textContent='Compartir enlace por WhatsApp';a.href='https://wa.me/?text='+encodeURIComponent('EMAÚS | Caminando en la fe');a.target='_blank';p.append(a);let t=document.createElement('p');t.textContent='El enlace público estará disponible cuando publiquemos la aplicación.';p.append(t)}if(i===4){settingsEmaus()}window.scrollTo(0,0)}function detail(m){if(m.name==='Números de Emergencia'){numerosEmergencia(m);return;}if(m.name==='Liturgia de la Palabra'||m.name==='Evangelio del día'){evangelioEmaus(m);return;}if(m.name==='Agenda'){agendaEmaus(m);return;}if(m.name==='Santo Rosario'){rosario(m);return;}if(m.name==='Oraciones'){oraciones(m);return;}if(m.name==='Santa Misa'){santaMisa(m);return;}if(m.name==='Confesión'){confesion(m);return;}if(m.name==='Formación católica'){formacion(m);return;}if(m.name==='Adoración eucarística'){adoracion(m);return;}if(m.name==='Mi encuentro con Dios'){encuentroDios(m);return;}if(m.name==='Camino de Emaús'){caminoEmaus(m);return;}document.getElementById('hero').hidden=true;let p=panel(m.name);let b=document.createElement('button');b.className='back';b.textContent='← Inicio';b.onclick=()=>show(0);let img=document.createElement('img');img.src=m.img;let d=document.createElement('p');d.textContent=m.desc;let t=document.createElement('p');t.textContent='Contenido espiritual en preparación.';let f=document.createElement('button');f.className='action';function label(){f.textContent=fav.includes(m.name)?'Quitar de favoritos':'Guardar en favoritos'}label();f.onclick=()=>{fav=fav.includes(m.name)?fav.filter(x=>x!==m.name):[...fav,m.name];save();label()};p.prepend(b);p.append(img,d,t,f);window.scrollTo(0,0)}['Inicio','Favoritos','Buscar','Compartir','Ajustes'].forEach((n,i)=>{let b=document.createElement('button');b.innerHTML=`<svg viewBox="0 0 24 24">${paths[i]}</svg>${n}`;b.onclick=()=>show(i);document.getElementById('nav').append(b)});show(0);
 const ROS_API='https://script.google.com/macros/s/AKfycbzObVXnrGNYmovUqyobMxPrUwibSWP7SP3aldRzQOMLSjQTPRPhp2u6GIKOp21nVHApwA/exec?accion=rosario';
@@ -488,5 +553,10 @@ function numerosEmergencia(m){
   wrap.append(card);window.scrollTo(0,0);
  }
  list();
+}
+
+if(new URLSearchParams(location.search).get('modulo')==='liturgia'){
+ const m=modules.find(item=>item.name==='Liturgia de la Palabra');
+ if(m)detail(m);
 }
 </script></body></html>
