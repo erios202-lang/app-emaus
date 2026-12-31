@@ -55,14 +55,14 @@ jobs:
           app_id = os.environ["ONESIGNAL_APP_ID"]
           day = target.date().isoformat()
           # RFC UUID v3, estable para todos los intentos de un mismo día.
-          dedup = str(uuid.uuid3(uuid.UUID(app_id), "liturgia-diaria-" + day))
+          dedup = str(uuid.uuid3(uuid.UUID(app_id), "liturgia-diaria-v2-" + day))
           title = "📖 Liturgia de la Palabra"
           message = "Buenos días, hermano. Comienza tu jornada de la mano de Dios. La Palabra de hoy te espera."
           payload = {
               "app_id": app_id,
               "name": "Liturgia EMAÚS " + day,
               "target_channel": "push",
-              "included_segments": ["Subscribed Users"],
+              "included_segments": ["EMAUS_DIARIO"],
               "headings": {"en": title, "es": title},
               "contents": {"en": message, "es": message},
               "url": "https://erios202-lang.github.io/app-emaus/?modulo=liturgia",
@@ -94,7 +94,7 @@ jobs:
                   segreq = urllib.request.Request("https://api.onesignal.com/apps/" + app_id + "/segments", headers={"Authorization": "Key " + key})
                   with urllib.request.urlopen(segreq, timeout=15) as response:
                       segments = json.load(response).get("segments", [])
-                  print("Segmento Subscribed Users disponible:", any(x.get("name") == "Subscribed Users" and x.get("is_active", True) for x in segments))
+                  print("Segmento EMAUS_DIARIO disponible:", any(x.get("name") == "EMAUS_DIARIO" and x.get("is_active", True) for x in segments))
               except (urllib.error.URLError, TimeoutError, ValueError):
                   print("No fue posible verificar el segmento mediante API.")
               print("Diagnóstico:", json.dumps({k: result[k] for k in ("errors", "warnings", "recipients", "success", "status") if k in result}, ensure_ascii=False).replace(key, "[REDACTED]"))
