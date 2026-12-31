@@ -89,6 +89,8 @@ jobs:
                       raise SystemExit("No fue posible conectar con OneSignal.")
               time.sleep(15 * (attempt + 1))
           if not result.get("id"):
+              print("Respuesta sin identificador. Campos:", sorted(result.keys()))
+              print("Diagnóstico:", json.dumps({k: result[k] for k in ("errors", "warnings", "recipients", "success", "status") if k in result}, ensure_ascii=False).replace(key, "[REDACTED]"))
               raise SystemExit("OneSignal no creó el aviso: comprueba las suscripciones activas.")
           print(f"Aviso registrado para {target.isoformat()}; ID: {result['id']}")
           PY
