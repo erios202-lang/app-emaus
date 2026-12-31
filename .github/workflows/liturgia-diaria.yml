@@ -6,6 +6,10 @@ on:
     # Dos oportunidades, con la misma clave de idempotencia para evitar duplicados.
     - cron: '17 8,10 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/liturgia-diaria.yml'
 
 permissions: {}
 
@@ -42,7 +46,7 @@ jobs:
           now = dt.datetime.now(tz)
           target = now.replace(hour=6, minute=0, second=0, microsecond=0)
           if target <= now:
-              if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+              if os.environ.get("GITHUB_EVENT_NAME") in ("workflow_dispatch", "push"):
                   target += dt.timedelta(days=1)
               else:
                   print("La hora de hoy ya pasó; no se enviará una notificación tardía.")
