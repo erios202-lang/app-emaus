@@ -110,8 +110,19 @@ function emausLoadPush(){
    try{
     await OneSignal.init({appId:'a13bdc5c-d7d3-4a55-83f1-2cb4e27068a2'});
     emausPushSDK=OneSignal;
-    OneSignal.User.PushSubscription.addEventListener('change',()=>{if(emausPushRefresh)emausPushRefresh()});
-    OneSignal.Notifications.addEventListener('permissionChange',()=>{if(emausPushRefresh)emausPushRefresh()});
+    const syncDaily=()=>{
+     try{
+      const sub=OneSignal.User.PushSubscription;
+      if(sub.id){
+       if(sub.optedIn===true&&OneSignal.Notifications.permission===true)OneSignal.User.addTag('liturgia_diaria','si');
+       else if(sub.optedIn===false||OneSignal.Notifications.permission===false)OneSignal.User.removeTag('liturgia_diaria');
+      }
+     }catch(e){console.warn('No se pudo sincronizar la preferencia de Liturgia',e)}
+     if(emausPushRefresh)emausPushRefresh();
+    };
+    OneSignal.User.PushSubscription.addEventListener('change',syncDaily);
+    OneSignal.Notifications.addEventListener('permissionChange',syncDaily);
+    syncDaily();
     clearTimeout(timeout);resolve(OneSignal);
    }catch(err){fail(err)}
   });
@@ -156,6 +167,13 @@ function emausPushSettings(p){
   catch(e){button.disabled=true;status.textContent='No se pudo conectar con el servicio. Cierra y vuelve a abrir Emaús para reintentar.'}
  }
  if(emausPushSDK){emausPushRefresh=render;render();}
+ else if(typeof Notification!=='undefined'&&Notification.permission==='granted')prepare();
+}
+
+// Restore previously authorized notifications without prompting again.
+if(typeof Notification!=='undefined'&&Notification.permission==='granted'&&'PushManager' in window&&'serviceWorker' in navigator){
+ const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(!ios||navigator.standalone||window.matchMedia('(display-mode: standalone)').matches)emausLoadPush().catch(()=>{});
 }
 
 function settingsEmaus(){
