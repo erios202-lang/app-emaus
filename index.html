@@ -395,10 +395,10 @@ async function evangelioEmaus(m){
  let selected=liturgiaToday(),token=0,calendarPromise=null;
  function choose(date){if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date+'T12:00:00Z')))return;selected=date;picker.value=date;dayTitle.textContent=liturgiaDateLabel(date);todayButton.disabled=date===liturgiaToday();render();}
  async function calendar(refresh=false){if(refresh||!calendarPromise)calendarPromise=fetch('./liturgia.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Calendario');return r.json()}).then(d=>d&&typeof d.dias==='object'?d.dias:{}).catch(()=>{calendarPromise=null;return {}});return calendarPromise}
- function accordion(label,cita,texto,open=false,respuesta=''){
+ function accordion(label,cita,texto,open=false,respuesta='',titulo=''){
   const el=rosEl('details','','liturgia-reading');el.open=open;
   const summary=rosEl('summary');summary.append(rosEl('strong',label));if(cita)summary.append(rosEl('small',cita));el.append(summary);
-  const body=rosEl('div','','liturgia-reading-body');if(respuesta)body.append(rosEl('p','R. '+respuesta,'liturgia-response'));
+  const body=rosEl('div','','liturgia-reading-body');if(titulo){const sub=rosEl('p',titulo,'ros-note');sub.style.fontStyle='italic';body.append(sub)}if(respuesta)body.append(rosEl('p','R/. '+respuesta,'liturgia-response'));
   if(texto)body.append(rosEl('p',texto,'pr-text'));el.append(body);return el;
  }
  function showDay(day,parts,verified,source){
@@ -406,13 +406,35 @@ async function evangelioEmaus(m){
   if(day.color&&colors[String(day.color).toLowerCase()]){const [color,label]=colors[String(day.color).toLowerCase()];head.style.background=color;head.append(rosEl('div','Color litúrgico: '+label,'ros-note'))}
   if(day.tiempo)head.append(rosEl('p',day.tiempo,'liturgia-season'));
   if(day.celebracion)head.append(rosEl('h3',day.celebracion));
-  if(!verified)head.append(rosEl('p','Calendario de Panamá pendiente de validación.','ros-note'));
+  if(day.jornada)head.append(rosEl('p',day.jornada,'ros-note'));
+  if(day.referenciaCalendario)head.append(rosEl('p',day.referenciaCalendario,'ros-note'));
+  else if(!verified)head.append(rosEl('p','Calendario de Panamá pendiente de validación.','ros-note'));
   else head.append(rosEl('p','Calendario de Panamá verificado.','ros-note'));
   area.append(head);
+  if(day.introduccion)area.append(accordion('Sobre la celebración','',day.introduccion,false));
   const readings=rosEl('div','','liturgia-readings');let expanded=false;
   const toggle=rosBtn('Abrir todas las lecturas',()=>{expanded=!expanded;readings.querySelectorAll('details').forEach(e=>e.open=expanded);toggle.textContent=expanded?'Cerrar todas las lecturas':'Abrir todas las lecturas'},'ros-secondary');area.append(toggle);
-  for(const [i,x] of parts.entries())readings.append(accordion(LITURGIA_LABELS[x.key]||'Lecturas del día',x.cita,x.texto,i===0,x.respuesta));
+  for(const [i,x] of parts.entries())readings.append(accordion(LITURGIA_LABELS[x.key]||'Lecturas del día',x.cita,x.texto,i===0,x.respuesta,x.titulo));
   area.append(readings);const note=rosEl('p','Fuente de lecturas: '+source,'ros-note');area.append(note);
+  if(day.lectioDivina&&Array.isArray(day.lectioDivina.pasos)){
+   const whatsapp=(sections)=>window.open('https://wa.me/?text='+encodeURIComponent(sections.filter(Boolean).join('\n\n')),'_blank','noopener');
+   const header=['*EMAÚS · LITURGIA DE LA PALABRA*',liturgiaDateLabel(selected),day.celebracion||''];
+   const readingText=x=>['*'+(LITURGIA_LABELS[x.key]||'Lecturas del día')+'*',x.titulo||'',x.cita||'',x.respuesta?'R/. '+x.respuesta:'',x.texto||''].filter(Boolean).join('\n');
+   area.append(rosBtn('Compartir liturgia por WhatsApp',()=>whatsapp([...header,...parts.map(readingText),'Fuente: '+source]),'ros-secondary'));
+   const lectio=rosEl('section','','ros-card liturgia-reflection');
+   lectio.append(rosEl('h3','Lectio Divina'),rosEl('p','Lectura orante de la Palabra','ros-note'));
+   if(day.lectioDivina.subtitulo)lectio.append(rosEl('p',day.lectioDivina.subtitulo,'ros-note'));
+   for(const paso of day.lectioDivina.pasos)lectio.append(accordion(paso.titulo,paso.cita||'',paso.texto));
+   lectio.append(rosBtn('Compartir Lectio Divina por WhatsApp',()=>whatsapp(['*EMAÚS · LECTIO DIVINA*',liturgiaDateLabel(selected),day.celebracion,...day.lectioDivina.pasos.map(x=>['*'+x.titulo+'*',x.cita,x.texto].filter(Boolean).join('\n')),'Fuente: '+source]),'ros-secondary'));
+   area.append(lectio);
+   if(Array.isArray(day.oracionesMisa)&&day.oracionesMisa.length){
+    const misa=rosEl('section','','ros-card liturgia-reflection');misa.append(rosEl('h3','Oraciones de la celebración'));
+    for(const x of day.oracionesMisa)misa.append(accordion(x.titulo,x.cita||'',x.texto));
+    area.append(misa);
+   }
+   if(day.lecturaComplementaria){const x=day.lecturaComplementaria;const extra=rosEl('section','','ros-card liturgia-reflection');extra.append(rosEl('h3','Lectura complementaria'),accordion(x.titulo,x.cita||'',x.texto));area.append(extra)}
+   area.append(rosBtn('Actualizar lecturas',()=>render(true),'ros-secondary'));return;
+  }
   const reflection=typeof day.reflexion==='string'&&day.reflexion.trim()?day.reflexion:'¿Qué me dice Dios a través de esta Palabra? Lee despacio, guarda en tu corazón lo que más te interpela y llévalo a la oración.';
   const teaching=typeof day.ensenanza==='string'&&day.ensenanza.trim()?day.ensenanza:'Elige hoy un gesto concreto de amor, servicio o reconciliación inspirado en lo que has leído.';
   const daily=!!(day.reflexion&&day.reflexion.trim());
