@@ -90,6 +90,13 @@ jobs:
               time.sleep(15 * (attempt + 1))
           if not result.get("id"):
               print("Respuesta sin identificador. Campos:", sorted(result.keys()))
+              try:
+                  segreq = urllib.request.Request("https://api.onesignal.com/apps/" + app_id + "/segments", headers={"Authorization": "Key " + key})
+                  with urllib.request.urlopen(segreq, timeout=15) as response:
+                      segments = json.load(response).get("segments", [])
+                  print("Segmento Subscribed Users disponible:", any(x.get("name") == "Subscribed Users" and x.get("is_active", True) for x in segments))
+              except (urllib.error.URLError, TimeoutError, ValueError):
+                  print("No fue posible verificar el segmento mediante API.")
               print("Diagnóstico:", json.dumps({k: result[k] for k in ("errors", "warnings", "recipients", "success", "status") if k in result}, ensure_ascii=False).replace(key, "[REDACTED]"))
               raise SystemExit("OneSignal no creó el aviso: comprueba las suscripciones activas.")
           print(f"Aviso registrado para {target.isoformat()}; ID: {result['id']}")
