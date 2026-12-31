@@ -1,0 +1,90 @@
+name: Liturgia diaria EMAÚS
+
+on:
+  schedule:
+    # Programamos en OneSignal con antelación para entregar a las 06:00 de Panamá.
+    # Dos oportunidades, con la misma clave de idempotencia para evitar duplicados.
+    - cron: '17 8,10 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: emaus-liturgia-diaria
+  cancel-in-progress: false
+
+jobs:
+  programar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+      ONESIGNAL_APP_ID: a13bdc5c-d7d3-4a55-83f1-2cb4e27068a2
+    steps:
+      - name: Programar aviso a las 06:00 de Panamá
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import datetime as dt
+          import json
+          import os
+          import time
+          import urllib.request
+          import urllib.error
+          import uuid
+          from zoneinfo import ZoneInfo
+
+          key = os.environ.get("ONESIGNAL_API_KEY", "").strip()
+          if not key:
+              raise SystemExit("Falta el secreto ONESIGNAL_API_KEY en Settings > Secrets and variables > Actions.")
+
+          tz = ZoneInfo("America/Panama")
+          now = dt.datetime.now(tz)
+          target = now.replace(hour=6, minute=0, second=0, microsecond=0)
+          if target <= now:
+              if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+                  target += dt.timedelta(days=1)
+              else:
+                  print("La hora de hoy ya pasó; no se enviará una notificación tardía.")
+                  raise SystemExit(0)
+
+          app_id = os.environ["ONESIGNAL_APP_ID"]
+          day = target.date().isoformat()
+          # RFC UUID v3, estable para todos los intentos de un mismo día.
+          dedup = str(uuid.uuid3(uuid.UUID(app_id), "liturgia-diaria-" + day))
+          title = "📖 Liturgia de la Palabra"
+          message = "Buenos días, hermano. Comienza tu jornada de la mano de Dios. La Palabra de hoy te espera."
+          payload = {
+              "app_id": app_id,
+              "name": "Liturgia EMAÚS " + day,
+              "target_channel": "push",
+              "included_segments": ["Subscribed Users"],
+              "headings": {"en": title, "es": title},
+              "contents": {"en": message, "es": message},
+              "url": "https://erios202-lang.github.io/app-emaus/?modulo=liturgia",
+              "send_after": target.astimezone(dt.timezone.utc).isoformat(),
+              "ttl": 21600,
+              "idempotency_key": dedup,
+          }
+          req = urllib.request.Request(
+              "https://api.onesignal.com/notifications",
+              data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+              headers={"Authorization": "Key " + key, "Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+          for attempt in range(3):
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as response:
+                      result = json.load(response)
+                  break
+              except urllib.error.HTTPError as exc:
+                  if exc.code not in (429, 500, 502, 503, 504) or attempt == 2:
+                      raise SystemExit(f"OneSignal rechazó la solicitud (HTTP {exc.code}).")
+              except (urllib.error.URLError, TimeoutError):
+                  if attempt == 2:
+                      raise SystemExit("No fue posible conectar con OneSignal.")
+              time.sleep(15 * (attempt + 1))
+          if not result.get("id"):
+              raise SystemExit("OneSignal no creó el aviso: comprueba las suscripciones activas.")
+          print(f"Aviso registrado para {target.isoformat()}; ID: {result['id']}")
+          PY
