@@ -336,7 +336,18 @@ async function evangelioEmaus(m){
   const refl=rosEl('section','','ros-card liturgia-reflection');refl.append(rosEl('h3',daily?'Reflexión desde nuestra fe':'Para meditar'),rosEl('p',reflection,'pr-text'));
   if(!daily)refl.append(rosEl('p','Reflexión específica de la fecha pendiente de incorporación.','ros-note'));
   refl.append(rosEl('h3','Enseñanza para la vida'),rosEl('p',teaching,'pr-text'),rosEl('h3','Oración'),rosEl('p',day.oracion||'Señor Jesús, abre mi corazón a tu Palabra. Ayúdame a comprenderla y a vivirla con amor. Amén.','pr-text'));
-  const share=rosBtn('Compartir reflexión por WhatsApp',()=>{const text=['EMAÚS · Liturgia de la Palabra',liturgiaDateLabel(selected),day.celebracion||'',daily?'Reflexión desde nuestra fe':'Para meditar',reflection,'Enseñanza para la vida',teaching].filter(Boolean).join('\n\n');window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')});refl.append(share);area.append(refl);
+  const share=rosBtn('Compartir liturgia completa por WhatsApp',()=>{
+    const sections=['*EMAÚS · LITURGIA DE LA PALABRA*',liturgiaDateLabel(selected),day.celebracion||'',day.tiempo||'',day.color?'Color litúrgico: '+day.color:''];
+    for(const x of parts){
+      const lines=['*'+(LITURGIA_LABELS[x.key]||'Lecturas del día')+'*',x.cita||'',x.respuesta?'R. '+x.respuesta:'',x.texto||''].filter(Boolean);
+      sections.push(lines.join('\n'));
+    }
+    sections.push('*'+(daily?'Reflexión desde nuestra fe':'Para meditar')+'*\n'+reflection,'*Enseñanza para la vida*\n'+teaching,'*Oración*\n'+(day.oracion||'Señor Jesús, abre mi corazón a tu Palabra. Ayúdame a comprenderla y a vivirla con amor. Amén.'));
+    sections.push('Fuente de lecturas: '+source);
+    if(!verified)sections.push('Calendario de Panamá pendiente de validación.');
+    const text=sections.filter(Boolean).join('\n\n');
+    window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+  });refl.append(share);area.append(refl);
   area.append(rosBtn('Actualizar lecturas',()=>render(true),'ros-secondary'));
  }
  async function render(refresh=false){
