@@ -1,0 +1,169 @@
+name: Notificaciones de agenda EMAÚS
+
+on:
+  schedule:
+    # UTC: 04:17 / 05:17 / 07:17 / 08:17 hora de Panamá.
+    - cron: '17 9,10,12,13 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agenda-notificaciones.yml'
+
+permissions: {}
+
+concurrency:
+  group: emaus-agenda
+  cancel-in-progress: false
+
+jobs:
+  agenda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+    steps:
+      - name: Consultar agenda y programar avisos
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import datetime as dt
+          import json
+          import os
+          import time
+          import urllib.request
+          import urllib.error
+          import uuid
+          from zoneinfo import ZoneInfo
+          
+          TZ = ZoneInfo("America/Panama")
+          APP_ID = "a13bdc5c-d7d3-4a55-83f1-2cb4e27068a2"
+          AGENDA_URL = "https://script.google.com/macros/s/AKfycbzObVXnrGNYmovUqyobMxPrUwibSWP7SP3aldRzQOMLSjQTPRPhp2u6GIKOp21nVHApwA/exec?accion=agenda"
+          OPEN_URL = "https://erios202-lang.github.io/app-emaus/?modulo=agenda"
+          
+          def fetch_agenda():
+              req = urllib.request.Request(AGENDA_URL, headers={"Accept":"application/json"})
+              with urllib.request.urlopen(req, timeout=40) as response:
+                  data = json.load(response)
+              if not isinstance(data, dict) or not data.get("ok") or not isinstance(data.get("datos"), list):
+                  raise RuntimeError("Respuesta inválida de la agenda.")
+              return data["datos"]
+          
+          def clean(value):
+              return " ".join(str(value or "").split())
+          
+          def time_label(value):
+              try:
+                  hour, minute = map(int, clean(value).split(":"))
+                  if not 0 <= hour < 24 or not 0 <= minute < 60:
+                      return ""
+                  return f"{hour % 12 or 12}:{minute:02d} {'a. m.' if hour < 12 else 'p. m.'}"
+              except (ValueError, TypeError):
+                  return ""
+          
+          def describe(event):
+              return " · ".join(filter(None, [clean(event.get("ACTIVIDAD")), time_label(event.get("HORA")), clean(event.get("LUGAR")) if clean(event.get("LUGAR")).lower() != "por confirmar" else ""]))
+          
+          def build(rows, day):
+              groups = {"cum": [], "aniv": [], "reunion": [], "actividad": [], "manana": []}
+              for event in rows:
+                  if not isinstance(event, dict):
+                      continue
+                  ident, state = clean(event.get("ID")), clean(event.get("ESTADO")).upper()
+                  date = clean(event.get("FECHA"))
+                  if not ident or not clean(event.get("ACTIVIDAD")):
+                      continue
+                  if ident.startswith("CUM-"):
+                      if date == day.isoformat() and state == "AUTORIZADO":
+                          groups["cum"].append(event)
+                  elif ident.startswith("ANIV-"):
+                      if date == day.isoformat() and state == "AUTORIZADO":
+                          groups["aniv"].append(event)
+                  elif state in {"PROGRAMADO", "AUTORIZADO", "CONFIRMADO"}:
+                      meeting = ident.startswith("AG-REU-") or clean(event.get("ACTIVIDAD")).lower().startswith("reunión")
+                      if date == day.isoformat():
+                          groups["reunion" if meeting else "actividad"].append(event)
+                      elif not meeting and date == (day + dt.timedelta(days=1)).isoformat():
+                          groups["manana"].append(event)
+              messages = []
+              labels = {
+                  "cum": (6, 30, "🎂 Cumpleaños en Emaús", "Hoy damos gracias a Dios por la vida de nuestros hermanos."),
+                  "aniv": (6, 30, "💍 Aniversario de bodas", "Hoy celebramos el amor y la fidelidad de nuestros hermanos."),
+                  "reunion": (9, 0, "🙏 Hoy tenemos reunión de Emaús", "Hermano, te esperamos."),
+                  "actividad": (9, 0, "📅 Hoy en la agenda de Emaús", "Consulta los detalles en la app."),
+                  "manana": (9, 0, "📅 Mañana en la agenda de Emaús", "Te invitamos a participar.")
+              }
+              for kind, entries in groups.items():
+                  if not entries:
+                      continue
+                  hour, minute, title, invitation = labels[kind]
+                  # Agrupar todas las celebraciones de una categoría en un solo aviso.
+                  # No incluir nombres personales en la pantalla bloqueada de terceros.
+                  if kind in {"cum", "aniv"}:
+                      content = invitation + " Abre la agenda y comparte una felicitación."
+                  else:
+                      content = " / ".join(dict.fromkeys(describe(e) for e in entries)) + ". " + invitation
+                  if len(content) > 240:
+                      content = content[:210].rsplit(" ", 1)[0] + "… Consulta la agenda."
+                  target = dt.datetime.combine(day, dt.time(hour, minute), tzinfo=TZ)
+                  messages.append((kind, target, {
+                      "app_id": APP_ID,
+                      "name": f"Agenda EMAÚS {kind} {day.isoformat()}",
+                      "target_channel": "push",
+                      "included_segments": ["EMAUS_DIARIO"],
+                      "headings": {"en":title, "es":title},
+                      "contents": {"en":content, "es":content},
+                      "url": OPEN_URL,
+                      "send_after": target.astimezone(dt.timezone.utc).isoformat(),
+                      "ttl": 21600,
+                      "idempotency_key": str(uuid.uuid3(uuid.UUID(APP_ID), f"agenda-v1-{kind}-{day.isoformat()}"))
+                  }))
+              return messages
+          
+          def send(payload, key):
+              request = urllib.request.Request("https://api.onesignal.com/notifications",
+                  data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+                  headers={"Authorization":"Key "+key, "Content-Type":"application/json; charset=utf-8"},
+                  method="POST")
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(request, timeout=25) as response:
+                          result = json.load(response)
+                      if not result.get("id"):
+                          raise RuntimeError("OneSignal no devolvió un identificador de notificación.")
+                      return
+                  except urllib.error.HTTPError as exc:
+                      if exc.code not in (429, 500, 502, 503, 504) or attempt == 2:
+                          raise RuntimeError(f"OneSignal rechazó el aviso (HTTP {exc.code}).") from None
+                  except (urllib.error.URLError, TimeoutError):
+                      if attempt == 2:
+                          raise RuntimeError("No fue posible conectar con OneSignal.") from None
+                  time.sleep(10 * (attempt + 1))
+          
+          def main():
+              now = dt.datetime.now(TZ)
+              dry = os.environ.get("GITHUB_EVENT_NAME") != "schedule"
+              rows = fetch_agenda()
+              print(f"Agenda leída: {len(rows)} registros.")
+              # En una ejecución manual o de publicación, solo validar el calendario.
+              if dry:
+                  all_items = [item for n in range(14) for item in build(rows, now.date()+dt.timedelta(days=n))]
+                  print(f"Validación sin envíos: {len(all_items)} avisos en los próximos 14 días.")
+                  for kind, target, _ in all_items:
+                      print(kind, target.isoformat())
+                  return
+              messages = build(rows, now.date())
+              key = os.environ.get("ONESIGNAL_API_KEY", "").strip()
+              if not key:
+                  raise RuntimeError("Falta el secreto ONESIGNAL_API_KEY.")
+              for kind, target, payload in messages:
+                  # Programar con antelación, nunca enviar un aviso atrasado.
+                  if not dt.timedelta(0) < target - dt.datetime.now(TZ) <= dt.timedelta(hours=3):
+                      continue
+                  send(payload, key)
+                  print(f"Programado: {kind} {target.isoformat()}")
+              print("Revisión de agenda finalizada.")
+          
+          if __name__ == "__main__":
+              main()
+          PY
