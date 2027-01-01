@@ -134,7 +134,7 @@ function emausLoadPush(){
 }
 function emausPushSettings(p){
  const card=rosEl('section','','settings-card');
- const description=rosEl('p','Recibe la Liturgia de la Palabra cada mañana a las 6:00 a. m. (hora de Panamá), incluso con Emaús cerrado.','settings-description');
+ const description=rosEl('p','Recibe la Liturgia de la Palabra a las 6:00 a. m., los cumpleaños y aniversarios a las 6:30 a. m. y las reuniones a las 9:00 a. m. (hora de Panamá), incluso con Emaús cerrado.','settings-description');
  const details=rosEl('p','Servicio de notificaciones: OneSignal. Solo se recibirá el aviso si autorizas las notificaciones en este dispositivo.','settings-description');
  const button=rosBtn('Configurar notificaciones',()=>prepare(),'action');button.type='button';
  const status=rosEl('p','Notificaciones opcionales.','settings-status');status.setAttribute('role','status');
@@ -608,8 +608,8 @@ function numerosEmergencia(m){
  list();
 }
 
-if(new URLSearchParams(location.search).get('modulo')==='liturgia'){
- const m=modules.find(item=>item.name==='Liturgia de la Palabra');
- if(m)detail(m);
+{
+ const moduleName=({liturgia:'Liturgia de la Palabra',agenda:'Agenda'})[new URLSearchParams(location.search).get('modulo')];
+ if(moduleName){const m=modules.find(item=>item.name===moduleName);if(m)detail(m);}
 }
 </script></body></html>
