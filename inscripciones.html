@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Inscripciones | EMAÚS</title><meta name="theme-color" content="#f8efdf"><meta name="robots" content="noindex"><link rel="icon" href="EMAUS_icono_180.png"><style>
+*{box-sizing:border-box}body{margin:0;background:#f8efdf;color:#391c12;font-family:Arial,sans-serif;line-height:1.5}main{max-width:670px;margin:auto;padding:24px 16px 48px}header{text-align:center;border-bottom:3px solid #c69227;padding:15px;background:#fff4df}header img{width:82px;height:82px;object-fit:contain}header h1{margin:4px 0;font-family:Georgia,serif;font-size:27px}header p{margin:0;font-size:14px}h2{font-family:Georgia,serif;font-size:27px;line-height:1.2;margin:0 0 12px}p{margin:12px 0}.card{background:#fffaf3;border:1px solid #e8d5b6;border-radius:18px;padding:22px;box-shadow:0 3px 12px #734b2610}.status{display:inline-block;font-weight:bold;font-size:13px;padding:6px 12px;border-radius:30px;color:#77521b;background:#f6e5bc;margin-bottom:16px}.status.open{background:#dcebdd;color:#245f3b}.button{display:block;text-align:center;padding:13px;border-radius:12px;margin:12px 0;background:#54270f;color:white;font-weight:bold;text-decoration:none;border:0;width:100%;font-size:16px;cursor:pointer}.share{background:#226940}.secondary{background:white;color:#54270f;border:1px solid #d7b88a}.back{display:inline-block;color:#54270f;margin-bottom:14px;font-weight:bold}.note{font-size:14px;color:#765f4d}iframe{border:0;width:100%;min-height:800px;border-radius:12px;background:white}button:disabled{opacity:.55;cursor:default}[hidden]{display:none!important}footer{text-align:center;font-size:13px;color:#765f4d;margin-top:24px}
+</style></head><body>
+<header><img src="EMAUS_icono_180.png" alt="EMAÚS"><h1>EMAÚS · Caminando en la fe</h1><p>Parroquia Espíritu Santo · 24 de Diciembre, Panamá</p></header>
+<main><a id="back" class="back" href="./" hidden>← Volver a la aplicación</a><section class="card"><span id="status" class="status">Próximamente</span><h2 id="title">Inscripciones</h2><p id="desc"></p><div id="pending"><p>Las inscripciones aún no están habilitadas. Vuelve a consultar cuando se anuncie la apertura.</p></div><div id="active" hidden><p class="note" id="permission"></p><a id="formLink" class="button" rel="noopener noreferrer" target="_blank">Abrir formulario de inscripción</a><button id="share" class="button share">Compartir por WhatsApp</button><button id="copy" class="button secondary">Copiar enlace</button><p id="feedback" class="note" role="status"></p><iframe id="formFrame" title="Formulario de inscripción" hidden></iframe></div></section><footer>¡Jesucristo ha resucitado!</footer></main>
+<script>
+// Para habilitar una actividad, definir su enlace de respuesta vigente y cambiar abierta a true.
+// Nunca colocar enlaces de edición, hojas de respuestas ni datos de participantes aquí.
+const actividades={
+ retiro:{titulo:'Inscripción al retiro de Emaús Hombres',descripcion:'Una invitación a encontrarte con Cristo. Puedes inscribirte o, si eres servidor, ayudar a inscribir a un nuevo caminante.',permiso:'Si completas esta inscripción por otra persona, hazlo únicamente con su autorización.',abierta:false,formulario:''},
+ encuentro:{titulo:'Inscripción a encuentros de servidores',descripcion:'Un espacio de fraternidad, oración y formación para los hermanos que ya han vivido su retiro.',permiso:'Completa el formulario para confirmar tu participación, o ayuda a otro hermano con su autorización.',abierta:false,formulario:''}
+};
+const params=new URLSearchParams(location.search),id=params.get('actividad');
+const get=x=>document.getElementById(x);
+if(params.get('origen')==='app')get('back').hidden=false;
+function validForm(raw){try{const u=new URL(raw);if(u.protocol!=='https:')return null;if(u.hostname==='forms.gle'&&/^\/[A-Za-z0-9_-]+\/?$/.test(u.pathname))return u;if(u.hostname==='docs.google.com'&&/^\/forms\/d\/(?:e\/)?[A-Za-z0-9_-]+\/viewform\/?$/.test(u.pathname))return u}catch(e){}return null}
+const event=Object.hasOwn(actividades,id)?actividades[id]:null;
+if(event){
+ get('title').textContent=event.titulo;get('desc').textContent=event.descripcion;document.title=event.titulo+' | EMAÚS';
+ const form=validForm(event.formulario);
+ if(event.abierta&&form){
+  get('status').textContent='Inscripciones abiertas';get('status').classList.add('open');get('pending').hidden=true;get('active').hidden=false;get('permission').textContent=event.permiso;get('formLink').href=form.href;
+  if(form.hostname==='docs.google.com'){const embed=new URL(form);embed.searchParams.set('embedded','true');get('formFrame').src=embed.href;get('formFrame').hidden=false;}
+  const publicUrl=new URL('./inscripciones.html',location.href);publicUrl.searchParams.set('actividad',id);
+  get('share').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(event.titulo+'\nCompleta tu inscripción aquí:\n'+publicUrl.href),'_blank','noopener,noreferrer');
+  get('copy').onclick=async()=>{try{await navigator.clipboard.writeText(publicUrl.href);get('feedback').textContent='Enlace copiado.'}catch(e){get('feedback').textContent='Copia este enlace: '+publicUrl.href}};
+ }
+}else{get('desc').textContent='Este enlace no corresponde a una actividad válida. Solicita el enlace de inscripción al equipo de Emaús.';get('status').hidden=true;get('pending').hidden=true}
+</script></body></html>
