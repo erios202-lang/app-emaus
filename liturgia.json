@@ -109,6 +109,88 @@
         "texto": "El juicio moral no se puede reducir a un cálculo: implica conciencia, responsabilidad personal y reconocimiento del otro como persona. No existe algoritmo que pueda hacer moralmente aceptable una guerra. La IA no libera al conflicto de su intrínseca inhumanidad: solo puede hacerlo más rápido e impersonal, bajando el umbral del recurso a la violencia y transformando la defensa en previsión operativa, con las víctimas reducidas a datos. (…) Por tanto, es de máxima importancia infundir valores y un juicio ético prudente en la programación de los sistemas artificiales que construimos; estos pueden contribuir a un ecosistema moral en el que los seres humanos estén mejor preparados para escuchar su propia conciencia y en el que los modelos de IA establezcan límites adecuados.",
         "cita": "León XIV. Magnifica humanitas, 197-198."
       }
+    },
+    "2027-01-02": {
+      "celebracion": "Santos Basilio Magno y Gregorio Nacianceno, obispos y doctores de la Iglesia",
+      "tiempo": "Memoria obligatoria — Tiempo de Navidad",
+      "color": "blanco",
+      "verificadoPanama": false,
+      "referenciaCalendario": "Pan de la Palabra, edición 42, 2 de enero de 2027 (texto aportado).",
+      "fuente": "Pan de la Palabra · San Pablo · Edición 42 · enero-marzo de 2027",
+      "introduccion": "Santos Basilio Magno y Gregorio Nacianceno. Basilio perteneció a una familia de santos. Fue íntimo amigo de san Gregorio, obispo de Nacianzo, cuya fiesta se celebra el mismo día. Ambos nacieron en el año 330 y compartieron el mismo deseo de santidad, una misma formación cultural y aspiración a la vida monástica. San Basilio es el precursor de la vida cenobítica de Oriente; escribió dos Reglas importantes. Murió en el año 379.\n\nSan Gregorio Nacianceno es reconocido como una de las más brillantes figuras de la Iglesia Oriental. Murió en el año 389.",
+      "primera": {
+        "titulo": "Que permanezca en ustedes lo que han oído desde el principio.",
+        "cita": "De la Primera carta del apóstol san Juan 2, 22-28",
+        "texto": "Hijos míos: ¿Quién es el mentiroso, sino aquel que niega que Jesús es Cristo? Ese es el anticristo, porque niega al Padre y al Hijo. Nadie que niegue al Hijo posee al Padre; pero quien reconoce al Hijo, posee también al Padre.\n\nQue permanezca, pues, en ustedes lo que desde el principio han oído.\n\nSi permanece en ustedes lo que han oído desde el principio, también ustedes permanecerán en el Hijo y en el Padre. Esta es la promesa que Él mismo nos hizo: la vida eterna.\n\nLes he escrito esto, pensando en aquellos que tratan de inducirlos al error. Recuerden que la unción que de Él han recibido permanece en ustedes y no necesitan enseñanzas de nadie; esta unción, que es verdad y no mentira, los ilustra a través de todas las cosas; permanezcan, pues, en Él, como la unción les enseña.\n\nAsí pues, hijos míos, permanezcan en Él, para que, cuando Él se manifieste, tengamos plena confianza y no nos veamos confundidos por Él en el día de su venida.\n\nPalabra de Dios."
+      },
+      "salmo": {
+        "cita": "Del salmo 97",
+        "respuesta": "Cantemos la grandeza del Señor.",
+        "texto": "Cantemos al Señor un canto nuevo, / pues ha hecho maravillas. / Su diestra y su santo brazo / le han dado la victoria. R/.\n\nEl Señor ha dado a conocer su victoria / y ha revelado a las naciones su justicia. / Una vez más ha demostrado Dios / su amor y su lealtad hacia Israel. R/.\n\nLa tierra entera ha contemplado / la victoria de nuestro Dios. / Que todos los pueblos y naciones / aclamen con júbilo al Señor. R/."
+      },
+      "aclamacion": {
+        "cita": "Hb 1, 1-2",
+        "respuesta": "Aleluya, aleluya.",
+        "texto": "En distintas ocasiones y de muchas maneras habló Dios en el pasado a nuestros padres, por boca de los profetas. Ahora, en estos tiempos, nos ha hablado por medio de su Hijo. R/."
+      },
+      "evangelio": {
+        "titulo": "Viene después de mí alguien que existía antes que yo.",
+        "cita": "Del santo Evangelio según san Juan 1, 19-28",
+        "texto": "Este es el testimonio que dio Juan el Bautista, cuando los judíos enviaron desde Jerusalén a unos sacerdotes y levitas para preguntarle: “¿Quién eres tú?”.\n\nÉl reconoció y no negó quién era. Él afirmó: “Yo no soy el Mesías”. De nuevo le preguntaron: “¿Quién eres, pues? ¿Eres Elías?”. Él les respondió: “No lo soy”. “¿Eres el profeta?”. Respondió: “No”. Le dijeron: “Entonces dinos quién eres, para poder llevar una respuesta a los que nos enviaron. ¿Qué dices de ti mismo?”. Juan les contestó: “Yo soy la voz que grita en el desierto: ‘Enderecen el camino del Señor’, como anunció el profeta Isaías”.\n\nLos enviados, que pertenecían a la secta de los fariseos, le preguntaron: “Entonces ¿por qué bautizas, si no eres el Mesías, ni Elías, ni el profeta?”.\n\nJuan les respondió: “Yo bautizo con agua, pero en medio de ustedes hay uno, al que ustedes no conocen, alguien que viene detrás de mí, a quien yo no soy digno de desatarle las correas de sus sandalias”.\n\nEsto sucedió en Betania, en la otra orilla del Jordán, donde Juan bautizaba.\n\nPalabra del Señor."
+      },
+      "lectioDivina": {
+        "subtitulo": "La voz y la palabra",
+        "pasos": [
+          {
+            "titulo": "Oración al Espíritu Santo",
+            "texto": "Espíritu Santo, inspira nuestras palabras, nuestros gestos y nuestra mirada para que, a través de ellos, comuniquemos la grandeza del amor. Aliméntanos con la Palabra y enséñanos a ser testigos de tu luz. Amén."
+          },
+          {
+            "titulo": "Busquen leyendo",
+            "cita": "Lectio",
+            "texto": "(Leer los textos bíblicos)."
+          },
+          {
+            "titulo": "Hallen meditando",
+            "cita": "Meditatio",
+            "texto": "La primera lectura es una exhortación dirigida a una comunidad amenazada por falsos maestros que negaban que Jesús fuera el Mesías y el Hijo de Dios. Por eso pregunta: “¿Quién es el mentiroso sino el que niega que Jesús es el Cristo?” (v. 22). En el contexto de la carta, el problema no era solo doctrinal, sino también espiritual; al rechazar la verdadera identidad de Jesús, se rompía la comunión con el Padre. Juan afirma con claridad que quien niega al Hijo tampoco posee al Padre; en cambio, quien confiesa al Hijo permanece en Dios. La palabra clave es “permanecer”. Juan la repite varias veces para enseñar que la vida cristiana no consiste en una adhesión pasajera, sino en una comunión constante con Cristo. Los creyentes han recibido la “unción” del Espíritu Santo, que les permite discernir la verdad y resistir el engaño. Se trata de la acción interior de Dios, que guía a los fieles hacia la verdad revelada en Cristo. La primera lectura concluye con una invitación a permanecer en Él para que, cuando Cristo se manifieste en su venida gloriosa, el creyente pueda presentarse con confianza y no con vergüenza. La fidelidad del presente prepara el encuentro futuro con el Señor.\n\nEl Evangelio de Juan, por su parte, comienza con un interrogatorio. Las autoridades de Jerusalén envían una delegación de sacerdotes y levitas para indagar sobre la identidad de aquel hombre que aparece en las inmediaciones del Jordán. Juan responde con una serie de negaciones que definen su misión por lo que no es. En primer lugar, afirma: “Yo no soy el Mesías”. Juan corta cualquier intento de divinización o de atribuirle un papel mesiánico de carácter político. Mientras el pueblo vive en expectación, él deja claro que no es el Ungido esperado. En segundo lugar, le preguntan: “¿Eres tú Elías?”, a lo que responde: “No lo soy”. Aunque en los evangelios sinópticos se le asocia con el espíritu de Elías (Mt 11, 14; Lc 1, 17), en el cuarto Evangelio Juan niega ser el Elías histórico retornado corporalmente del cielo, subrayando así su distinción personal respecto del profeta del fuego. Finalmente, el texto presenta un nuevo interrogante: “¿Eres tú el Profeta?”. Él respondió: “No” (v. 21). Se refiere al profeta prometido por Moisés en Dt 18, 15: “El Señor, tu Dios, te suscitará de entre los tuyos, de entre tus hermanos, un profeta como yo. A Él lo escucharán”. Juan rechaza este título porque esa figura estaba reservada para el final de los tiempos, mientras que él sabe que su misión es únicamente preparatoria.\n\nCuando le exigen una respuesta afirmativa sobre su identidad, Juan recurre a las Escrituras, concretamente a Is 40, 3: “Yo soy la voz de uno que grita en el desierto: ‘Allanen el camino del Señor’”. Existe una distinción sutil, pero profunda: Jesús es la “Palabra” (Logos), mientras que Juan es la “voz” (phone) que la anuncia. La voz es transitoria; la Palabra es eterna. Juan se sitúa en el desierto, lugar que, en la tradición de Israel, simboliza el nuevo Éxodo y la restauración del pueblo. Su Bautismo con agua es un rito de purificación y penitencia que prepara a la comunidad para el Bautismo definitivo en el Espíritu que traerá Aquel que viene detrás de él. El evangelista sitúa esta escena en Betania, al otro lado del Jordán. Este lugar es simbólico y puede significar “casa de respuesta” o “casa de testimonio”, el escenario perfecto para que el precursor dé testimonio de la luz."
+          },
+          {
+            "titulo": "Llamen orando",
+            "cita": "Oratio",
+            "texto": "La presencia del Bautista en esta escena se resume en su humildad radical: “No soy digno de desatar la correa de su sandalia” (v. 27). Juan reconoce que, frente a la majestad del que viene, él es menos que un esclavo. Su respuesta nos invita a asumir dos actitudes. Por un lado, a discernir la presencia de Dios en lo cotidiano, comprendiendo que Jesús ya está presente entre nosotros. Por otro, a asumir la misión de ser testigos. Al igual que Juan, el cristiano está llamado a ser testigo de la luz. Nuestra vida debe convertirse en un instrumento para señalar a Cristo, disminuyendo nosotros para que Él crezca en el mundo."
+          },
+          {
+            "titulo": "Les abrirán contemplando",
+            "cita": "Contemplatio",
+            "texto": "Señor, tu Palabra nos recuerda el compromiso de vivir con humildad, abandonar aquello que nos aleja de tu bondad y comprender que estamos llamados a ser el rostro misericordioso del Padre."
+          }
+        ]
+      },
+      "oracionesMisa": [
+        {
+          "titulo": "Antífona de entrada",
+          "cita": "Cf. Si 44, 15.14",
+          "texto": "Los pueblos proclamen la sabiduría de los santos, y la Iglesia cante sus alabanzas; sus nombres vivirán por los siglos de los siglos."
+        },
+        {
+          "titulo": "Oración colecta",
+          "texto": "Dios nuestro, que te dignaste instruir a tu Iglesia con los ejemplos y enseñanzas de los santos obispos Basilio Magno y Gregorio Nacianceno, haz que aprendamos humildemente tu verdad y por la caridad la pongamos en práctica. Por nuestro Señor Jesucristo, tu Hijo..."
+        },
+        {
+          "titulo": "Oración sobre las ofrendas",
+          "texto": "Recibe, Señor, este sacrificio que, para tu gloria, tu pueblo ofrece en honor de los santos Basilio y Gregorio, y concédenos alcanzar la eterna salvación.\n\nPor Jesucristo, nuestro Señor.\n\nPrefacio de Navidad, p. 162."
+        },
+        {
+          "titulo": "Antífona de comunión",
+          "cita": "Cf. 1Co 1, 23-24",
+          "texto": "Nosotros predicamos a Cristo crucificado: a Cristo, fuerza de Dios y sabiduría de Dios."
+        },
+        {
+          "titulo": "Oración después de la comunión",
+          "texto": "Que esta mesa celestial, Dios todopoderoso, robustezca y aumente el vigor espiritual de todos los que celebramos la festividad de los santos Basilio y Gregorio, para que conservemos íntegro el don de la fe y caminemos por el sendero de la salvación que ellos nos señalaron. Por Jesucristo, nuestro Señor."
+        }
+      ]
     }
   }
 }
