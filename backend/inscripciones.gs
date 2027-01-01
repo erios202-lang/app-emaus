@@ -18,7 +18,7 @@ function emausReg_config_(type){
  const p=PropertiesService.getScriptProperties(),prefix='EMAUS_REG_'+type.toUpperCase()+'_';
  const eventId=p.getProperty(prefix+'EVENT_ID')||'',title=p.getProperty(prefix+'TITLE')||'',year=p.getProperty(prefix+'YEAR')||'';
  const open=p.getProperty(prefix+'OPEN')==='true'&&/^[A-Za-z0-9_-]{1,80}$/.test(eventId)&&title.length>0&&title.length<=160&&/^20\d{2}$/.test(year)&&Boolean(p.getProperty('EMAUS_REG_SPREADSHEET_ID'));
- return {ok:true,abierta:open,eventId,title,year};
+ return {ok:true,servicio:'emaus-inscripciones-v1',abierta:open,eventId,title,year};
 }
 function emausRegGet(e){const type=String(e.parameter.actividad||'');if(e.parameter.accion!=='inscripciones_estado')return emausReg_output_({ok:false,message:'Acción no disponible'});return emausReg_output_(emausReg_config_(type)||{ok:false,message:'Actividad no válida'});}
 function emausReg_field_(d,k,max,required){const v=d[k];if(typeof v!=='string'){if(required)throw Error('Falta un campo obligatorio');return '';}const t=v.trim();if(t.length>max||(required&&!t))throw Error('Revisa los campos obligatorios');return t;}
