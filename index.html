@@ -415,6 +415,8 @@ async function evangelioEmaus(m){
   if(texto)body.append(rosEl('p',texto,'pr-text'));el.append(body);return el;
  }
  function showDay(day,parts,verified,source){
+  // Excluir aclamación de la vista y del texto compartido, sin cambiar los datos originales.
+  parts=parts.filter(x=>x.key!=='aclamacion');
   area.replaceChildren();const head=rosEl('section','','liturgia-celebration');const colors={blanco:['#f3e9d0','Blanco'],verde:['#dce9d9','Verde'],rojo:['#f6d9d4','Rojo'],morado:['#ebdff3','Morado'],rosa:['#f5dce6','Rosa']};
   if(day.color&&colors[String(day.color).toLowerCase()]){const [color,label]=colors[String(day.color).toLowerCase()];head.style.background=color;head.append(rosEl('div','Color litúrgico: '+label,'ros-note'))}
   if(day.tiempo)head.append(rosEl('p',day.tiempo,'liturgia-season'));
@@ -440,11 +442,6 @@ async function evangelioEmaus(m){
    for(const paso of day.lectioDivina.pasos)lectio.append(accordion(paso.titulo,paso.cita||'',paso.texto));
    lectio.append(rosBtn('Compartir Lectio Divina por WhatsApp',()=>whatsapp(['*EMAÚS · LECTIO DIVINA*',liturgiaDateLabel(selected),day.celebracion,...day.lectioDivina.pasos.map(x=>['*'+x.titulo+'*',x.cita,x.texto].filter(Boolean).join('\n')),'Fuente: '+source]),'ros-secondary'));
    area.append(lectio);
-   if(Array.isArray(day.oracionesMisa)&&day.oracionesMisa.length){
-    const misa=rosEl('section','','ros-card liturgia-reflection');misa.append(rosEl('h3','Oraciones de la celebración'));
-    for(const x of day.oracionesMisa)misa.append(accordion(x.titulo,x.cita||'',x.texto));
-    area.append(misa);
-   }
    if(day.lecturaComplementaria){const x=day.lecturaComplementaria;const extra=rosEl('section','','ros-card liturgia-reflection');extra.append(rosEl('h3','Lectura complementaria'),accordion(x.titulo,x.cita||'',x.texto));area.append(extra)}
    area.append(rosBtn('Actualizar lecturas',()=>render(true),'ros-secondary'));return;
   }
