@@ -4,7 +4,7 @@
 </style></head><body>
 <header><img src="EMAUS_icono_180.png" alt="EMAÚS"><h1>EMAÚS · Caminando en la fe</h1><p>Parroquia Espíritu Santo · 24 de Diciembre, Panamá</p></header>
 <main><a id="back" class="back" href="./" hidden>← Volver a la aplicación</a>
-<section class="hero"><span id="status" class="status">Inscripciones próximas</span><h2 id="title">Inscripciones</h2><p id="description"></p><p id="activity" hidden></p><div id="notice" class="alert" role="status">Vista previa: el formulario se habilitará al completar la conexión segura con Drive. No introduzcas datos personales todavía.</div><div id="shareActions" class="actions" hidden><button id="share" class="button share" type="button">Compartir por WhatsApp</button><button id="copy" class="button secondary" type="button">Copiar enlace</button></div><p id="shareFeedback" class="note" role="status"></p></section>
+<section class="hero"><span id="status" class="status">Inscripciones próximas</span><h2 id="title">Inscripciones</h2><p id="description"></p><p id="activity" hidden></p><div id="notice" class="alert" role="status">Vista previa: el formulario se habilitará al completar la conexión segura con Drive. No introduzcas datos personales todavía.</div><div id="shareActions" class="actions" hidden><button id="share" class="button share" type="button">Compartir por WhatsApp</button><button id="copy" class="button secondary" type="button">Compartir enlace</button></div><p id="shareFeedback" class="note" role="status"></p></section>
 <form id="registration" hidden autocomplete="off"><fieldset id="fields" disabled>
 <section class="section"><h3>Datos del participante</h3><div class="fields">
 <div class="field wide"><label for="nombre">Nombre completo *</label><input id="nombre" name="nombre" autocomplete="name" maxlength="150" required></div>
@@ -36,7 +36,27 @@ const form=get('registration'), fields=get('fields');let activity=null,requestId
 if(params.get('origen')==='app')get('back').hidden=false;
 const publicUrl=new URL(location.pathname,location.origin);publicUrl.searchParams.set('actividad',id||'');
 get('share').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent((activity?.title||event.title)+'\nCompleta tu inscripción aquí:\n'+publicUrl.href),'_blank','noopener,noreferrer');
-get('copy').onclick=async()=>{try{await navigator.clipboard.writeText(publicUrl.href);get('shareFeedback').textContent='Enlace copiado.'}catch(e){get('shareFeedback').textContent='Copia este enlace: '+publicUrl.href}};
+get('copy').onclick=async()=>{
+  const feedback=get('shareFeedback');
+  feedback.textContent='';
+  const data={title:activity?.title||event.title,text:'Completa tu inscripción aquí:',url:publicUrl.href};
+  if(typeof navigator.share==='function'){
+    try{
+      if(typeof navigator.canShare!=='function'||navigator.canShare(data)){
+        await navigator.share(data);
+        return;
+      }
+    }catch(e){
+      if(e?.name==='AbortError')return;
+    }
+  }
+  try{
+    await navigator.clipboard.writeText(publicUrl.href);
+    feedback.textContent='Enlace copiado. Pégalo en la aplicación que prefieras.';
+  }catch(e){
+    feedback.textContent='Copia este enlace: '+publicUrl.href;
+  }
+};
 function conditional(trigger,detail,expected){const ctrl=get(trigger),target=get(detail),wrap=get(detail+'Wrap');function update(){const show=ctrl.value===expected&&!ctrl.closest('[hidden]');wrap.hidden=!show;target.disabled=!show;target.required=show&&trigger==="quien";if(!show)target.value='';}ctrl.addEventListener('change',update);return update}
 const sacBoxes=[...document.querySelectorAll('input[name=sacramentos]')];
 function checkSac(){if(id!=='retiro')return;const valid=sacBoxes.some(x=>x.checked);sacBoxes[0].setCustomValidity(valid?'':'Selecciona los sacramentos recibidos o Ninguno.');}
