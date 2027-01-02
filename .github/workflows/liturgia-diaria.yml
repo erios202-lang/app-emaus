@@ -3,8 +3,9 @@ name: Liturgia diaria EMAÚS
 on:
   schedule:
     # Programamos en OneSignal con antelación para entregar a las 06:00 de Panamá.
-    # Dos oportunidades, con la misma clave de idempotencia para evitar duplicados.
-    - cron: '17 8,10 * * *'
+    # Programar desde la tarde anterior y reintentar por la madrugada.
+    # Una misma clave de idempotencia por fecha evita avisos duplicados.
+    - cron: '17 3,8,10,18,22 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -46,11 +47,8 @@ jobs:
           now = dt.datetime.now(tz)
           target = now.replace(hour=6, minute=0, second=0, microsecond=0)
           if target <= now:
-              if os.environ.get("GITHUB_EVENT_NAME") in ("workflow_dispatch", "push"):
-                  target += dt.timedelta(days=1)
-              else:
-                  print("La hora de hoy ya pasó; no se enviará una notificación tardía.")
-                  raise SystemExit(0)
+              target += dt.timedelta(days=1)
+          # Si GitHub inicia tarde, se programa la siguiente mañana; nunca un aviso atrasado.
 
           app_id = os.environ["ONESIGNAL_APP_ID"]
           day = target.date().isoformat()
